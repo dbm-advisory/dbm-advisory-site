@@ -16,12 +16,26 @@ body{margin:0;background:#FFFFFF}
 a{color:#7A5C34}a:hover{color:#5C4426}
 input,select,textarea{font:inherit}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<style>html{scroll-behavior:smooth}
+section{scroll-margin-top:88px}
+.dbm-btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;background:#1C2B3A;color:#FFFFFF;padding:14px 26px;border-radius:4px;font:inherit;font-size:16px;font-weight:500}
+.dbm-btn:hover{background:#2A3E52;color:#FFFFFF}
+.dbm-btn:disabled{opacity:.6;cursor:default}
+.dbm-btn-quiet{border:1px solid #C4C9C2;background:#FFFFFF;color:#1C2B3A;border-radius:4px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.dbm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.dbm-form[hidden],#fit-thanks[hidden],#form-error[hidden]{display:none!important}
+.dbm-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#1C2B3A}
+.dbm-form .full{grid-column:1/-1}
+.dbm-form input,.dbm-form select,.dbm-form textarea{padding:12px 14px;border:1px solid #C4C9C2;border-radius:4px;font:inherit;font-size:16px;background:#FFFFFF;color:#1F2933}
+.dbm-form textarea{resize:vertical}
+@media (max-width:760px){nav[aria-label="Main"] a:not(:last-child){display:none!important}section{scroll-margin-top:76px}header>div{padding:12px 20px!important;flex-wrap:nowrap!important}header a[aria-label] span:first-child{font-size:24px!important}header a[aria-label] span:last-child{font-size:12px!important;letter-spacing:.2em!important}header a[aria-label]{gap:9px!important}}
+.dbm-form input:focus,.dbm-form select:focus,.dbm-form textarea:focus{outline:2px solid #1C2B3A;outline-offset:1px}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1F2933; background: #FFFFFF; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #E3E5E0; background: #FFFFFF">
+<header style="position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #E3E5E0; background: #FFFFFF">
 <div style="max-width: 1120px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" aria-label="DBM Advisory, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px">
 <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0.04em; color: #1C2B3A">DBM</span>
@@ -196,24 +210,155 @@ input,select,textarea{font:inherit}
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #7A5C34">Get in touch</p>
 <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.2; color: #1C2B3A">See if it's a fit for your business</h2>
-<p style="margin: 0; color: #52606D">Share a few details and I'll follow up within one business day. Prefer to talk first? Book a time or send an email.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px">
-<a href="https://meetings-na2.hubspot.com/derek-margiotta" target="_blank" rel="noopener" style="text-decoration: none; background: #1C2B3A; color: #FFFFFF; padding: 15px 24px; border-radius: 4px; font-weight: 500; text-align: center">Book a 20-minute call</a>
-<a href="mailto:derek@dbm-advisory.com" style="text-decoration: none; color: #1C2B3A; border: 1px solid #1C2B3A; padding: 14px 24px; border-radius: 4px; font-weight: 500; text-align: center">derek@dbm-advisory.com</a>
+<p style="margin: 0; color: #52606D">Share a few details and I'll follow up within one business day. Once you submit, you can grab 20 minutes on my calendar right away.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #1C2B3A">Prefer email?</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<a href="mailto:derek@dbm-advisory.com" style="font-size: 17px; font-weight: 500; color: #1C2B3A">derek@dbm-advisory.com</a>
+<button type="button" id="copy-email" class="dbm-btn-quiet" aria-label="Copy email address">Copy</button>
 </div>
 </div>
+</div>
+
 <div style="flex: 1.4 1 440px; min-width: 0; border: 1px solid #E3E5E0; border-radius: 6px; padding: 36px; background: #FFFFFF">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 28px; color: #1C2B3A">Tell me about your business</h3>
-<!-- HUBSPOT FORM EMBED GOES HERE -->
-<div id="hubspot-form">
-<p style="margin: 0; color: #52606D">The easiest way to start is a 20-minute call. Pick a time that works for you, or email me at <a href="mailto:derek@dbm-advisory.com">derek@dbm-advisory.com</a>.</p>
-<p style="margin: 16px 0 0"><a href="https://meetings-na2.hubspot.com/derek-margiotta" target="_blank" rel="noopener" style="text-decoration: none; background: #1C2B3A; color: #FFFFFF; padding: 13px 22px; border-radius: 4px; font-weight: 500; display: inline-block">Book a 20-minute call</a></p>
+
+<!-- Shown until the HubSpot form ID is set, and if JavaScript is off -->
+<div id="contact-fallback" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 28px; color: #1C2B3A">Let's talk</h3>
+<p style="margin: 0; color: #52606D">The easiest way to start is a 20-minute call. Pick a time that works for you.</p>
+<p style="margin: 0"><a href="https://meetings-na2.hubspot.com/derek-margiotta" target="_blank" rel="noopener" class="dbm-btn">Book a 20-minute call</a></p>
 </div>
+
+<form id="fit-form" class="dbm-form" aria-label="Fit check" novalidate hidden>
+<h3 style="grid-column: 1 / -1; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 28px; color: #1C2B3A">Tell me about your business</h3>
+<label>First name
+<input type="text" name="firstname" autocomplete="given-name" required>
+</label>
+<label>Last name
+<input type="text" name="lastname" autocomplete="family-name" required>
+</label>
+<label>Work email
+<input type="email" name="email" autocomplete="email" required>
+</label>
+<label>Company
+<input type="text" name="company" autocomplete="organization" required>
+</label>
+<label>Phone (optional)
+<input type="tel" name="phone" autocomplete="tel">
+</label>
+<label>I am
+<select name="contact_type" required>
+<option value="">Select…</option>
+<option value="employer_decision_maker">An employer</option>
+<option value="channel_partner">An HR firm, PEO, CPA or advisor</option>
+<option value="investor">An investor or holding company</option>
+</select>
+</label>
+<label>I'm interested in
+<select name="program_interest">
+<option value="">Select…</option>
+<option value="healthcues">HealthCues payroll-tax benefit</option>
+<option value="massmutual_gwl">Group retention benefit</option>
+<option value="unknown">Not sure yet</option>
+</select>
+</label>
+<label>Number of employees
+<select name="numemployees">
+<option value="">Select…</option>
+<option value="1-5">1–5</option>
+<option value="5-25">5–25</option>
+<option value="25-50">25–50</option>
+<option value="50-100">50–100</option>
+<option value="100-500">100–500</option>
+<option value="500-1000">500–1,000</option>
+<option value="1000+">1,000+</option>
+</select>
+</label>
+<label class="full">If someone referred you, who? (optional)
+<input type="text" name="referred_by">
+</label>
+<label class="full">Anything else I should know? (optional)
+<textarea name="message" rows="3"></textarea>
+</label>
+<p id="form-error" class="full" role="alert" style="margin: 0; color: #A61B1B; font-size: 14px" hidden></p>
+<div class="full" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<p style="margin: 0; font-size: 13px; color: #616E7C">Your details are only used to follow up with you.</p>
+<button type="submit" class="dbm-btn" id="fit-submit">Submit and pick a time</button>
 </div>
+</form>
+
+<div id="fit-thanks" role="status" style="flex-direction: column; gap: 14px" hidden>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 30px; color: #1C2B3A">Thank you<span id="thanks-name"></span>. I'll be in touch.</h3>
+<p style="margin: 0; color: #52606D">I'll review your details and follow up within one business day. Want to skip the back-and-forth? Grab 20 minutes on my calendar now.</p>
+<p style="margin: 0"><a id="thanks-book" href="https://meetings-na2.hubspot.com/derek-margiotta" target="_blank" rel="noopener" class="dbm-btn">Book a 20-minute call</a></p>
+</div>
+
 </div>
 </div>
 </section>
+
+<script>
+(function () {
+  // HubSpot form that receives submissions. Paste the form ID from HubSpot here to switch the form on.
+  var PORTAL_ID = '248196016';
+  var FORM_ID = '';
+  var MEETING_URL = 'https://meetings-na2.hubspot.com/derek-margiotta';
+
+  var copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', function () {
+    var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 2000); };
+    if (navigator.clipboard) { navigator.clipboard.writeText('derek@dbm-advisory.com').then(done, done); } else { done(); }
+  });
+
+  if (!FORM_ID) return;
+  var form = document.getElementById('fit-form');
+  var fallback = document.getElementById('contact-fallback');
+  var thanks = document.getElementById('fit-thanks');
+  var err = document.getElementById('form-error');
+  var submit = document.getElementById('fit-submit');
+  fallback.hidden = true; fallback.style.display = 'none';
+  form.hidden = false;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.checkValidity()) {
+      err.textContent = 'Please fill in your name, work email, company and who you are.';
+      err.hidden = false;
+      var bad = form.querySelector(':invalid'); if (bad) bad.focus();
+      return;
+    }
+    var data = new FormData(form);
+    var fields = [];
+    data.forEach(function (value, name) {
+      value = String(value).trim();
+      if (value) fields.push({ objectTypeId: '0-1', name: name, value: value });
+    });
+    var hutk; try { hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1]; } catch (x) {}
+    var context = { pageUri: location.href, pageName: document.title };
+    if (hutk) context.hutk = hutk;
+    submit.disabled = true; submit.textContent = 'Sending…';
+    fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL_ID + '/' + FORM_ID, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: context })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var first = String(data.get('firstname') || '').trim();
+      var q = new URLSearchParams({ firstName: first, lastName: String(data.get('lastname') || '').trim(), email: String(data.get('email') || '').trim() });
+      document.getElementById('thanks-name').textContent = first ? ', ' + first : '';
+      document.getElementById('thanks-book').href = MEETING_URL + '?' + q.toString();
+      form.hidden = true;
+      thanks.hidden = false; thanks.style.display = 'flex';
+      thanks.focus && thanks.setAttribute('tabindex', '-1'); thanks.focus();
+    }).catch(function () {
+      err.innerHTML = 'Something went wrong sending the form. Please email <a href="mailto:derek@dbm-advisory.com">derek@dbm-advisory.com</a> or <a href="' + MEETING_URL + '" target="_blank" rel="noopener">book a call</a> directly.';
+      err.hidden = false;
+      submit.disabled = false; submit.textContent = 'Submit and pick a time';
+    });
+  });
+})();
+</script>
 
 <footer style="border-top: 1px solid #E3E5E0; background: #F5F5F1">
 <div style="max-width: 1120px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 16px; font-size: 13px; color: #616E7C">
